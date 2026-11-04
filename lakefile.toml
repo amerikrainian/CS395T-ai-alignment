@@ -2,6 +2,7 @@ name = "ai_alignment"
 version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["AiAlignment"]
+testDriver = "AiAlignmentTest"
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -17,6 +18,9 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "AiAlignment"
+
+[[lean_lib]]
+name = "AiAlignmentTest"
 
 [[require]]
 name = "Foundation"
