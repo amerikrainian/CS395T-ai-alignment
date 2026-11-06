@@ -24,6 +24,9 @@ On the descending line of worlds `n ≻ n - 1 ≻ ⋯ ≻ 0`, `□A` holds at `n
 depends on outcomes at worlds `m < n`, so it can be computed by recursion on `n`. This is the
 evaluation used by the paper's authors in their checker, and `play` below is computable, so concrete
 match-ups can be settled with `decide`.
+
+In `AiAlignment.ModalCombat.Kripke` we show `play n X Y` is exactly what any finite GL Kripke
+model satisfying the combat equations forces at worlds of rank `n`.
 -/
 
 namespace AiAlignment.ModalCombat
