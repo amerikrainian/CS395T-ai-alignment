@@ -1,1 +1,2 @@
 import AiAlignmentTest.ModalCombat.Bots
+import AiAlignmentTest.ModalCombat.Stabilization
