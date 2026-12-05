@@ -41,6 +41,12 @@ def TrollBot : Agent := mk 1 ![DB] (□sub 0) (by decide)
 Behaviourally equivalent to `FairBot`, but of rank 1. -/
 def JustBot : Agent := mk 1 ![FB] (□sub 0) (by decide)
 
+/-- `DiamondBot`: cooperates iff it is consistent with `PA` that the opponent cooperates with it.
+`[DiamondBot(X)] ↔ ◇[X(DiamondBot)]`, i.e. `¬□¬[X(DiamondBot)]`. Not one of the paper's agents:
+it is the counterexample to a step of footnote 9 (see `AiAlignment.ModalCombat.Optimality`), and,
+read as an agent of the coordination game, the leader for convention B. -/
+def DiamondBot : Agent := mk 0 Fin.elim0 (∼□(∼me)) (by decide)
+
 lemma modalizedIn_boxItr_bot {α : Type*} {p : α} (K : ℕ) :
     (□^[K](⊥ : Formula α)).ModalizedIn p := by
   cases K with
@@ -74,6 +80,9 @@ def WaitFB (K : ℕ) : Agent :=
   obtain ⟨_ | _, h⟩ := i
   · rfl
   · exact absurd h (by change ¬(_ < 1); omega)
+@[simp] lemma DiamondBot_φ : DiamondBot.φ = ∼□(∼me) := rfl
+@[simp] lemma DiamondBot_target (a) : DiamondBot.target a = DiamondBot := by
+  rcases a with _ | ⟨_, ⟨⟩⟩; rfl
 @[simp] lemma WaitFB_φ (K : ℕ) : (WaitFB K).φ = ∼□^[K]⊥ ⋏ □(∼□^[K]⊥ 🡒 me) := rfl
 @[simp] lemma WaitFB_target (K : ℕ) (a) : (WaitFB K).target a = WaitFB K := by
   rcases a with _ | ⟨_, ⟨⟩⟩; rfl
